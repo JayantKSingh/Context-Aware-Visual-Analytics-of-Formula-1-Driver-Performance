@@ -26,7 +26,7 @@ Formula 1, Visual Analytics, Context-Aware Evaluation, Race Pace, Driver Consist
 
 Formula 1 is a multivariate sport in which 22 cars compete across 23 circuits that vary in lap length, corner layout, surface grip, and weather. Public standings usually evaluate drivers using World Drivers' Championship (WDC) points, finishing positions, qualifying results, or fastest lap times. Yet those summary metrics compress an entire race weekend into a single value and treat all laps as directly comparable.
 
-In practice, every lap time reflects surrounding race context. A slow lap can result from a pit-lane entry, a Safety Car queue, worn tyres, or wet asphalt rather than driver mistakes. Meanwhile, a midfield driver finishing P14 every Sunday may outperform their teammate consistently while earning zero championship points. Across the 2026 season—featuring 23 Grands Prix, two Spanish events (`Barcelona Grand Prix` and `Spanish Grand Prix` at Madring), a wet-to-dry Sepang-hosted `Bahrain Grand Prix in Malaysia`, and mid-season driver substitutions—comparing raw outcomes without context can mislead analysts.
+In practice, every lap time reflects surrounding race context. A slow lap can result from a pit-lane entry, a Safety Car queue, worn tyres, or wet asphalt rather than driver mistakes. Meanwhile, a midfield driver finishing P14 every Sunday may outperform their teammate consistently while earning zero championship points. Across the 2026 season featuring 23 Grands Prix, two Spanish events (`Barcelona Grand Prix` and `Spanish Grand Prix` at Madring), a wet-to-dry Sepang-hosted `Bahrain Grand Prix in Malaysia`, and mid-season driver substitutions comparing raw outcomes without context can mislead analysts.
 
 This study develops an explainable, reproducible visual analytics pipeline to evaluate 2026 Formula 1 driver performance across four dimensions: context-aware race pace, intra-stint consistency, qualifying-to-race translation, and a multi-dimensional composite ranking (`CADPI`). The research addresses four specific problems in conventional motorsport evaluation:
 1. Points and finishing positions conflate driver skill with chassis speed, as constructor differences explain roughly 86%–88% of result variance [1, 2].
@@ -85,7 +85,7 @@ No lap observations are silently discarded (`notebooks/01_data_loading_and_clean
 | Red Flag Affected (`status` contains `'5'`) | 76 | 0.28% | Excluded (session neutralized) |
 | Statistical Pace Outliers (`0.93x`–`1.07x`) | 44 | 0.16% | Isolated excursions within `(Round, Driver, Compound)` |
 | Timing Sync Anomaly (`iacc == False`) | 24 | 0.09% | Unsynced sector anomalies (e.g., Monza Lap 5) |
-| **Total Raw Race Laps** | **26,909** | **100.00%** | — |
+| **Total Raw Race Laps** | **26,909** | **100.00%** |  |
 
 Screening outliers inside `(Round, Driver, Compound)` avoids falsely dropping wet `INTERMEDIATE` laps against slick tyres across the four wet/mixed events. Comparing the `0.93x`–`1.07x` threshold against a **Robust Modified Z-Score** (`|time - median| > 4.5 * max(1.4826 * MAD, 0.01 * median)` outside `+/-3%`, flagging 76 laps) changed driver median deltas by at most `0.00554%` with Spearman $\rho = 1.000000$.
 

@@ -303,7 +303,7 @@ def render_contextual_analysis(data, elig_drivers, drv_colors):
         fig_cs.update_layout(showlegend=False, height=400)
         st.plotly_chart(fig_cs, width="stretch")
 
-    st.subheader(f"Lap-by-Lap Race Trace & Strategy Context — {sel_ev}")
+    st.subheader(f"Lap-by-Lap Race Trace & Strategy Context {sel_ev}")
     ev_laps = data["flagged_laps"][
         (data["flagged_laps"]["EventName"] == sel_ev)
         & (data["flagged_laps"]["is_valid_time"])

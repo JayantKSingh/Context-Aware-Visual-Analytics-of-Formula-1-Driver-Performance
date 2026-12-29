@@ -6,7 +6,7 @@ A reproducible visual analytics study of the **2026 Formula 1 season (23 Grands 
 
 ## Data Sources
 
-- **TracingInsights/2026 (`dataset/2026/`, Apache-2.0 — excluded from Git due to size):** Lap timing (`session_laptimes.json`), weather (`weather.json`), track metadata (`session_info.json`, `corners.json`), overtake totals (`overtakes.json`), and high-frequency car telemetry (`*_tel.json`, cached locally under `data/processed/telemetry/`).
+- **TracingInsights/2026 (`dataset/2026/`, Apache-2.0 excluded from Git due to size):** Lap timing (`session_laptimes.json`), weather (`weather.json`), track metadata (`session_info.json`, `corners.json`), overtake totals (`overtakes.json`), and high-frequency car telemetry (`*_tel.json`, cached locally under `data/processed/telemetry/`).
 - **Jolpica-F1 (`data/raw/jolpica_2026/`):** Official 23-round schedule, starting grids, classified race finishes, Q1/Q2/Q3 times, and championship standings.
 
 ## Project Structure
