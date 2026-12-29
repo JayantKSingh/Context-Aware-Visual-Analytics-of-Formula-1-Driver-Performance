@@ -1,0 +1,162 @@
+Round,EventName,Session,SessionFolderExists,HasSessionLaptimes,HasDriversJson,HasWeatherJson,HasRcmJson,HasSessionInfoJson,HasCornersJson,HasOvertakesJson,RawLapRows,IncludedInPrimaryAnalysis
+1,Australian Grand Prix,Practice 1,True,True,True,True,True,True,True,False,487,False
+1,Australian Grand Prix,Practice 2,True,True,True,True,True,True,True,False,544,False
+1,Australian Grand Prix,Practice 3,True,True,True,True,True,True,True,False,377,False
+1,Australian Grand Prix,Qualifying,True,True,True,True,True,True,True,False,355,True
+1,Australian Grand Prix,Race,True,True,True,True,True,True,True,True,1008,True
+1,Australian Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+1,Australian Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+2,Chinese Grand Prix,Practice 1,True,True,True,True,True,True,True,False,540,False
+2,Chinese Grand Prix,Practice 2,False,False,False,False,False,False,False,False,0,False
+2,Chinese Grand Prix,Practice 3,False,False,False,False,False,False,False,False,0,False
+2,Chinese Grand Prix,Qualifying,True,True,True,True,True,True,True,False,325,True
+2,Chinese Grand Prix,Race,True,True,True,True,True,True,True,True,921,True
+2,Chinese Grand Prix,Sprint,True,True,True,True,True,True,True,True,398,False
+2,Chinese Grand Prix,Sprint Qualifying,True,True,True,True,True,True,True,False,257,False
+3,Japanese Grand Prix,Practice 1,True,True,True,True,True,True,True,False,529,False
+3,Japanese Grand Prix,Practice 2,True,True,True,True,True,True,True,False,547,False
+3,Japanese Grand Prix,Practice 3,True,True,True,True,True,True,True,False,436,False
+3,Japanese Grand Prix,Qualifying,True,True,True,True,True,True,True,False,324,True
+3,Japanese Grand Prix,Race,True,True,True,True,True,True,True,True,1108,True
+3,Japanese Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+3,Japanese Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+4,Miami Grand Prix,Practice 1,True,True,True,True,True,True,True,False,757,False
+4,Miami Grand Prix,Practice 2,False,False,False,False,False,False,False,False,0,False
+4,Miami Grand Prix,Practice 3,False,False,False,False,False,False,False,False,0,False
+4,Miami Grand Prix,Qualifying,True,True,True,True,True,True,True,False,324,True
+4,Miami Grand Prix,Race,True,True,True,True,True,True,True,True,1042,True
+4,Miami Grand Prix,Sprint,True,True,True,True,True,True,True,True,380,False
+4,Miami Grand Prix,Sprint Qualifying,True,True,True,True,True,True,True,False,237,False
+5,Canadian Grand Prix,Practice 1,True,True,True,True,True,True,True,False,620,False
+5,Canadian Grand Prix,Practice 2,False,False,False,False,False,False,False,False,0,False
+5,Canadian Grand Prix,Practice 3,False,False,False,False,False,False,False,False,0,False
+5,Canadian Grand Prix,Qualifying,True,True,True,True,True,True,True,False,456,True
+5,Canadian Grand Prix,Race,True,True,True,True,True,True,True,True,1214,True
+5,Canadian Grand Prix,Sprint,True,True,True,True,True,True,True,True,491,False
+5,Canadian Grand Prix,Sprint Qualifying,True,True,True,True,True,True,True,False,300,False
+6,Monaco Grand Prix,Practice 1,True,True,True,True,True,True,True,False,621,False
+6,Monaco Grand Prix,Practice 2,True,True,True,True,True,True,True,False,713,False
+6,Monaco Grand Prix,Practice 3,True,True,True,True,True,True,True,False,519,False
+6,Monaco Grand Prix,Qualifying,True,True,True,True,True,True,True,False,484,True
+6,Monaco Grand Prix,Race,True,True,True,True,True,True,True,True,1455,True
+6,Monaco Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+6,Monaco Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+7,Barcelona Grand Prix,Practice 1,True,True,True,True,True,True,True,False,544,False
+7,Barcelona Grand Prix,Practice 2,True,True,True,True,True,True,True,False,586,False
+7,Barcelona Grand Prix,Practice 3,True,True,True,True,True,True,True,False,337,False
+7,Barcelona Grand Prix,Qualifying,True,True,True,True,True,True,True,False,255,True
+7,Barcelona Grand Prix,Race,True,True,True,True,True,True,True,True,1238,True
+7,Barcelona Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+7,Barcelona Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+8,Austrian Grand Prix,Practice 1,True,True,True,True,True,True,True,False,500,False
+8,Austrian Grand Prix,Practice 2,True,True,True,True,True,True,True,False,631,False
+8,Austrian Grand Prix,Practice 3,True,True,True,True,True,True,True,False,464,False
+8,Austrian Grand Prix,Qualifying,True,True,True,True,True,True,True,False,290,True
+8,Austrian Grand Prix,Race,True,True,True,True,True,True,True,True,1340,True
+8,Austrian Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+8,Austrian Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+9,British Grand Prix,Practice 1,True,True,True,True,True,True,True,False,613,False
+9,British Grand Prix,Practice 2,False,False,False,False,False,False,False,False,0,False
+9,British Grand Prix,Practice 3,False,False,False,False,False,False,False,False,0,False
+9,British Grand Prix,Qualifying,True,True,True,True,True,True,True,False,309,True
+9,British Grand Prix,Race,True,True,True,True,True,True,True,True,1115,True
+9,British Grand Prix,Sprint,True,True,True,True,True,True,True,True,372,False
+9,British Grand Prix,Sprint Qualifying,True,True,True,True,True,True,True,False,236,False
+10,Belgian Grand Prix,Practice 1,True,True,True,True,True,True,True,False,486,False
+10,Belgian Grand Prix,Practice 2,True,True,True,True,True,True,True,False,394,False
+10,Belgian Grand Prix,Practice 3,True,True,True,True,True,True,True,False,417,False
+10,Belgian Grand Prix,Qualifying,True,True,True,True,True,True,True,False,269,True
+10,Belgian Grand Prix,Race,True,True,True,True,True,True,True,True,872,True
+10,Belgian Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+10,Belgian Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+11,Hungarian Grand Prix,Practice 1,True,True,True,True,True,True,True,False,545,False
+11,Hungarian Grand Prix,Practice 2,True,True,True,True,True,True,True,False,572,False
+11,Hungarian Grand Prix,Practice 3,True,True,True,True,True,True,True,False,392,False
+11,Hungarian Grand Prix,Qualifying,True,True,True,True,True,True,True,False,297,True
+11,Hungarian Grand Prix,Race,True,True,True,True,True,True,True,True,1432,True
+11,Hungarian Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+11,Hungarian Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+12,Dutch Grand Prix,Practice 1,True,True,True,True,True,True,True,False,693,False
+12,Dutch Grand Prix,Practice 2,False,False,False,False,False,False,False,False,0,False
+12,Dutch Grand Prix,Practice 3,False,False,False,False,False,False,False,False,0,False
+12,Dutch Grand Prix,Qualifying,True,True,True,True,True,True,True,False,377,True
+12,Dutch Grand Prix,Race,True,True,True,True,True,True,True,True,1369,True
+12,Dutch Grand Prix,Sprint,True,True,True,True,True,True,True,True,506,False
+12,Dutch Grand Prix,Sprint Qualifying,True,True,True,True,True,True,True,False,254,False
+13,Italian Grand Prix,Practice 1,True,True,True,True,True,True,True,False,545,False
+13,Italian Grand Prix,Practice 2,True,True,True,True,True,True,True,False,618,False
+13,Italian Grand Prix,Practice 3,True,True,True,True,True,True,True,False,471,False
+13,Italian Grand Prix,Qualifying,True,True,True,True,True,True,True,False,307,True
+13,Italian Grand Prix,Race,True,True,True,True,True,True,True,True,1055,True
+13,Italian Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+13,Italian Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+14,Spanish Grand Prix,Practice 1,True,True,True,True,True,True,True,False,560,False
+14,Spanish Grand Prix,Practice 2,True,True,True,True,True,True,True,False,481,False
+14,Spanish Grand Prix,Practice 3,True,True,True,True,True,True,True,False,258,False
+14,Spanish Grand Prix,Qualifying,True,True,True,True,True,True,True,False,312,True
+14,Spanish Grand Prix,Race,True,True,True,True,True,True,True,True,1107,True
+14,Spanish Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+14,Spanish Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+15,Azerbaijan Grand Prix,Practice 1,True,True,True,True,True,True,True,False,466,False
+15,Azerbaijan Grand Prix,Practice 2,True,True,True,True,True,True,True,False,456,False
+15,Azerbaijan Grand Prix,Practice 3,True,True,True,True,True,True,True,False,447,False
+15,Azerbaijan Grand Prix,Qualifying,True,True,True,True,True,True,True,False,373,True
+15,Azerbaijan Grand Prix,Race,True,True,True,True,True,True,True,True,986,True
+15,Azerbaijan Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+15,Azerbaijan Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+16,Bahrain Grand Prix,Practice 1,True,True,True,True,True,True,True,False,506,False
+16,Bahrain Grand Prix,Practice 2,True,True,True,True,True,True,True,False,615,False
+16,Bahrain Grand Prix,Practice 3,True,True,True,True,True,True,True,False,347,False
+16,Bahrain Grand Prix,Qualifying,True,True,True,True,True,True,True,False,239,True
+16,Bahrain Grand Prix,Race,True,True,True,True,True,True,True,True,1148,True
+16,Bahrain Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+16,Bahrain Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+17,Singapore Grand Prix,Practice 1,True,True,True,True,True,True,True,False,568,False
+17,Singapore Grand Prix,Practice 2,False,False,False,False,False,False,False,False,0,False
+17,Singapore Grand Prix,Practice 3,False,False,False,False,False,False,False,False,0,False
+17,Singapore Grand Prix,Qualifying,True,True,True,True,True,True,True,False,363,True
+17,Singapore Grand Prix,Race,True,True,True,True,True,True,True,True,1243,True
+17,Singapore Grand Prix,Sprint,True,True,True,True,True,True,True,True,315,False
+17,Singapore Grand Prix,Sprint Qualifying,True,True,True,True,True,True,True,False,286,False
+18,United States Grand Prix,Practice 1,True,True,True,True,True,True,True,False,507,False
+18,United States Grand Prix,Practice 2,True,True,True,True,True,True,True,False,589,False
+18,United States Grand Prix,Practice 3,True,True,True,True,True,True,True,False,423,False
+18,United States Grand Prix,Qualifying,True,True,True,True,True,True,True,False,280,True
+18,United States Grand Prix,Race,True,True,True,True,True,True,True,True,1165,True
+18,United States Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+18,United States Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+19,Mexico City Grand Prix,Practice 1,True,True,True,True,True,True,True,False,590,False
+19,Mexico City Grand Prix,Practice 2,True,True,True,True,True,True,True,False,656,False
+19,Mexico City Grand Prix,Practice 3,True,True,True,True,True,True,True,False,470,False
+19,Mexico City Grand Prix,Qualifying,True,True,True,True,True,True,True,False,366,True
+19,Mexico City Grand Prix,Race,True,True,True,True,True,True,True,True,1370,True
+19,Mexico City Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+19,Mexico City Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+20,São Paulo Grand Prix,Practice 1,True,True,True,True,True,True,True,False,571,False
+20,São Paulo Grand Prix,Practice 2,True,True,True,True,True,True,True,False,702,False
+20,São Paulo Grand Prix,Practice 3,True,True,True,True,True,True,True,False,478,False
+20,São Paulo Grand Prix,Qualifying,True,True,True,True,True,True,True,False,391,True
+20,São Paulo Grand Prix,Race,True,True,True,True,True,True,True,True,1435,True
+20,São Paulo Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+20,São Paulo Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+21,Las Vegas Grand Prix,Practice 1,True,True,True,True,True,True,True,False,18,False
+21,Las Vegas Grand Prix,Practice 2,True,True,True,True,True,True,True,False,413,False
+21,Las Vegas Grand Prix,Practice 3,True,True,True,True,True,True,True,False,633,False
+21,Las Vegas Grand Prix,Qualifying,True,True,True,True,True,True,True,False,395,True
+21,Las Vegas Grand Prix,Race,True,True,True,True,True,True,True,True,989,True
+21,Las Vegas Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+21,Las Vegas Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+22,Qatar Grand Prix,Practice 1,True,True,True,True,True,True,True,False,591,False
+22,Qatar Grand Prix,Practice 2,True,True,True,True,True,True,True,False,633,False
+22,Qatar Grand Prix,Practice 3,True,True,True,True,True,True,True,False,395,False
+22,Qatar Grand Prix,Qualifying,True,True,True,True,True,True,True,False,276,True
+22,Qatar Grand Prix,Race,True,True,True,True,True,True,True,True,1140,True
+22,Qatar Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+22,Qatar Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False
+23,Abu Dhabi Grand Prix,Practice 1,True,True,True,True,True,True,True,False,533,False
+23,Abu Dhabi Grand Prix,Practice 2,True,True,True,True,True,True,True,False,635,False
+23,Abu Dhabi Grand Prix,Practice 3,True,True,True,True,True,True,True,False,396,False
+23,Abu Dhabi Grand Prix,Qualifying,True,True,True,True,True,True,True,False,305,True
+23,Abu Dhabi Grand Prix,Race,True,True,True,True,True,True,True,True,1157,True
+23,Abu Dhabi Grand Prix,Sprint,False,False,False,False,False,False,False,False,0,False
+23,Abu Dhabi Grand Prix,Sprint Qualifying,False,False,False,False,False,False,False,False,0,False

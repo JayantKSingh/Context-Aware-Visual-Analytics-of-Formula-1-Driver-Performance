@@ -1,0 +1,23 @@
+# Local Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# External TracingInsights/2026 clone (~5.68 GB) & local Parquet cache (~411 MB)
+dataset/
+data/processed/telemetry/
+
+# LaTeX build intermediates & backups
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.bbl
+paper/*.out
+paper/*.toc
+paper/*_backup.tex
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

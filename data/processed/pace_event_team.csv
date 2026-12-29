@@ -1,0 +1,253 @@
+Round,EventName,Team,TeamCleanLaps,TeamMedianFieldDeltaPct
+1,Australian Grand Prix,Alpine,92,0.7582837471756655
+1,Australian Grand Prix,Aston Martin,45,2.1522328101644117
+1,Australian Grand Prix,Audi,48,-0.013231898570420267
+1,Australian Grand Prix,Cadillac,56,2.7195641149623166
+1,Australian Grand Prix,Ferrari,96,-1.5417581642502984
+1,Australian Grand Prix,Haas F1 Team,98,0.1713263517878958
+1,Australian Grand Prix,McLaren,49,-1.2053574052198945
+1,Australian Grand Prix,Mercedes,99,-1.80442739007079
+1,Australian Grand Prix,Racing Bulls,96,0.18161602923212986
+1,Australian Grand Prix,Red Bull Racing,57,-1.1816260123981717
+1,Australian Grand Prix,Williams,92,0.7727912806949557
+2,Chinese Grand Prix,Alpine,90,-0.18111284674409778
+2,Chinese Grand Prix,Aston Martin,30,1.823573263264846
+2,Chinese Grand Prix,Audi,42,0.09737696239751839
+2,Chinese Grand Prix,Cadillac,89,1.8424345158816577
+2,Chinese Grand Prix,Ferrari,94,-0.8926810485057524
+2,Chinese Grand Prix,Haas F1 Team,87,-0.02625334477709522
+2,Chinese Grand Prix,Mercedes,94,-1.6625061121548264
+2,Chinese Grand Prix,Racing Bulls,86,0.2837182669084253
+2,Chinese Grand Prix,Red Bull Racing,78,0.0
+2,Chinese Grand Prix,Williams,44,0.8131695461581545
+3,Japanese Grand Prix,Alpine,89,-0.07011032065162599
+3,Japanese Grand Prix,Aston Martin,64,2.10668254078728
+3,Japanese Grand Prix,Audi,90,0.1853486465053894
+3,Japanese Grand Prix,Cadillac,85,1.8915549854396356
+3,Japanese Grand Prix,Ferrari,89,-1.3546447222661728
+3,Japanese Grand Prix,Haas F1 Team,59,0.008280202036925113
+3,Japanese Grand Prix,McLaren,88,-1.3385477150052396
+3,Japanese Grand Prix,Mercedes,91,-1.5681760581228346
+3,Japanese Grand Prix,Racing Bulls,86,0.08976120710380149
+3,Japanese Grand Prix,Red Bull Racing,89,-0.2526837760134967
+3,Japanese Grand Prix,Williams,82,0.517518882721592
+4,Miami Grand Prix,Alpine,47,-0.49749820869225586
+4,Miami Grand Prix,Aston Martin,80,1.6310713293958243
+4,Miami Grand Prix,Audi,45,0.188365886142102
+4,Miami Grand Prix,Cadillac,82,2.0772923588094656
+4,Miami Grand Prix,Ferrari,88,-0.9996593280245359
+4,Miami Grand Prix,Haas F1 Team,86,0.3270396773810813
+4,Miami Grand Prix,McLaren,87,-1.5957362013720175
+4,Miami Grand Prix,Mercedes,86,-1.5692271293974946
+4,Miami Grand Prix,Racing Bulls,45,0.8663091422587531
+4,Miami Grand Prix,Red Bull Racing,49,-0.5925168110659946
+4,Miami Grand Prix,Williams,88,0.00026324795324842045
+5,Canadian Grand Prix,Alpine,102,0.021882698739124237
+5,Canadian Grand Prix,Aston Martin,59,3.4634407423409077
+5,Canadian Grand Prix,Audi,93,0.31490842068111824
+5,Canadian Grand Prix,Cadillac,73,2.508316784092495
+5,Canadian Grand Prix,Ferrari,110,-1.1658087748452612
+5,Canadian Grand Prix,Haas F1 Team,101,0.7418204663246021
+5,Canadian Grand Prix,McLaren,74,-0.3384603321877087
+5,Canadian Grand Prix,Mercedes,76,-1.6057273755212722
+5,Canadian Grand Prix,Racing Bulls,51,0.3313254965019705
+5,Canadian Grand Prix,Red Bull Racing,106,-1.143139216170218
+5,Canadian Grand Prix,Williams,58,0.044402948138317855
+6,Monaco Grand Prix,Alpine,122,0.0
+6,Monaco Grand Prix,Aston Martin,109,0.7731631018082732
+6,Monaco Grand Prix,Audi,115,0.9231121339656936
+6,Monaco Grand Prix,Cadillac,69,1.3058898036732003
+6,Monaco Grand Prix,Ferrari,118,-2.2190056527518225
+6,Monaco Grand Prix,Haas F1 Team,84,0.7292116072021986
+6,Monaco Grand Prix,McLaren,103,-0.5418192918192943
+6,Monaco Grand Prix,Mercedes,122,-2.4009209011675665
+6,Monaco Grand Prix,Racing Bulls,121,0.05096255526251072
+6,Monaco Grand Prix,Red Bull Racing,61,-0.8196102130231105
+6,Monaco Grand Prix,Williams,111,0.3096893834028773
+7,Barcelona Grand Prix,Alpine,106,0.2617624019009335
+7,Barcelona Grand Prix,Aston Martin,37,2.09043912294254
+7,Barcelona Grand Prix,Audi,76,0.30375836170286885
+7,Barcelona Grand Prix,Cadillac,63,2.0278899640152748
+7,Barcelona Grand Prix,Ferrari,110,-2.046038821670322
+7,Barcelona Grand Prix,Haas F1 Team,105,1.110597702092851
+7,Barcelona Grand Prix,McLaren,109,-1.7135776243582914
+7,Barcelona Grand Prix,Mercedes,103,-1.9311390869103553
+7,Barcelona Grand Prix,Racing Bulls,107,0.41975837138507704
+7,Barcelona Grand Prix,Red Bull Racing,107,-1.5327720700152223
+7,Barcelona Grand Prix,Williams,93,0.9942446070376848
+8,Austrian Grand Prix,Alpine,119,0.6901893525498212
+8,Austrian Grand Prix,Aston Martin,100,2.469690673566477
+8,Austrian Grand Prix,Audi,119,0.42339571639382995
+8,Austrian Grand Prix,Cadillac,2,1.2239764416605854
+8,Austrian Grand Prix,Ferrari,119,-1.2490988742860456
+8,Austrian Grand Prix,Haas F1 Team,121,1.232226175806832
+8,Austrian Grand Prix,McLaren,120,-1.0646051352918033
+8,Austrian Grand Prix,Mercedes,121,-1.5921895713654326
+8,Austrian Grand Prix,Racing Bulls,120,0.0
+8,Austrian Grand Prix,Red Bull Racing,121,-1.2814781701683775
+8,Austrian Grand Prix,Williams,80,1.505370954272717
+9,British Grand Prix,Alpine,75,0.1919935507138738
+9,British Grand Prix,Aston Martin,68,3.1123421106528566
+9,British Grand Prix,Audi,66,0.0
+9,British Grand Prix,Cadillac,77,1.6841459804626417
+9,British Grand Prix,Ferrari,79,-1.4522225685335686
+9,British Grand Prix,Haas F1 Team,77,0.9478722297367465
+9,British Grand Prix,McLaren,75,-0.955766562202784
+9,British Grand Prix,Mercedes,72,-1.4697124037940055
+9,British Grand Prix,Racing Bulls,77,-0.1300769014641456
+9,British Grand Prix,Red Bull Racing,76,-1.1100770119056338
+9,British Grand Prix,Williams,65,0.8677845383620834
+10,Belgian Grand Prix,Alpine,69,0.10983569660139535
+10,Belgian Grand Prix,Aston Martin,45,3.2162671527627613
+10,Belgian Grand Prix,Audi,71,0.05072392834577893
+10,Belgian Grand Prix,Cadillac,39,1.9988080094647604
+10,Belgian Grand Prix,Ferrari,71,-1.350154151458238
+10,Belgian Grand Prix,Haas F1 Team,71,0.5476500225765902
+10,Belgian Grand Prix,McLaren,70,-1.1384367324017275
+10,Belgian Grand Prix,Mercedes,33,-1.4667365112624369
+10,Belgian Grand Prix,Racing Bulls,67,-0.07735065028511677
+10,Belgian Grand Prix,Red Bull Racing,70,-1.2416972541261002
+10,Belgian Grand Prix,Williams,68,0.6466979616423665
+11,Hungarian Grand Prix,Alpine,119,0.39986690561388255
+11,Hungarian Grand Prix,Aston Martin,122,0.5245122585242612
+11,Hungarian Grand Prix,Audi,120,0.12852801391562874
+11,Hungarian Grand Prix,Cadillac,52,2.1351289716347734
+11,Hungarian Grand Prix,Ferrari,122,-1.651371991828397
+11,Hungarian Grand Prix,Haas F1 Team,118,1.069210414804607
+11,Hungarian Grand Prix,McLaren,108,-1.9589552417404836
+11,Hungarian Grand Prix,Mercedes,121,-1.348597249234266
+11,Hungarian Grand Prix,Racing Bulls,120,0.0
+11,Hungarian Grand Prix,Red Bull Racing,122,-1.3169609455008624
+11,Hungarian Grand Prix,Williams,115,1.5310328583205715
+12,Dutch Grand Prix,Alpine,110,0.3190022904160307
+12,Dutch Grand Prix,Aston Martin,92,0.538223619456698
+12,Dutch Grand Prix,Audi,112,0.0
+12,Dutch Grand Prix,Cadillac,104,1.784703304872182
+12,Dutch Grand Prix,Ferrari,116,-1.9248502199143227
+12,Dutch Grand Prix,Haas F1 Team,42,0.4491861044871428
+12,Dutch Grand Prix,McLaren,114,-2.064411000623812
+12,Dutch Grand Prix,Mercedes,115,-1.9903621869633166
+12,Dutch Grand Prix,Racing Bulls,113,0.2852101765014598
+12,Dutch Grand Prix,Red Bull Racing,58,-0.8847740453925563
+12,Dutch Grand Prix,Williams,105,0.9545628102329135
+13,Italian Grand Prix,Alpine,90,-0.21643104898382992
+13,Italian Grand Prix,Aston Martin,34,2.211025335234554
+13,Italian Grand Prix,Audi,89,0.12667119612155764
+13,Italian Grand Prix,Cadillac,85,1.8927848484143366
+13,Italian Grand Prix,Ferrari,44,-0.5571936022668742
+13,Italian Grand Prix,Haas F1 Team,91,0.5604969969281605
+13,Italian Grand Prix,McLaren,89,-0.6734982496000778
+13,Italian Grand Prix,Mercedes,88,-1.3387104485072494
+13,Italian Grand Prix,Racing Bulls,89,0.11000972717587529
+13,Italian Grand Prix,Red Bull Racing,88,-0.605447805586564
+13,Italian Grand Prix,Williams,84,0.2962334102528661
+14,Spanish Grand Prix,Alpine,101,-0.03544303797468009
+14,Spanish Grand Prix,Aston Martin,58,1.3813077937894178
+14,Spanish Grand Prix,Audi,97,0.06287726358148674
+14,Spanish Grand Prix,Cadillac,67,2.6306464572863
+14,Spanish Grand Prix,Ferrari,53,-1.3286173762311688
+14,Spanish Grand Prix,Haas F1 Team,99,0.29868032062417776
+14,Spanish Grand Prix,McLaren,98,-0.9910513506195415
+14,Spanish Grand Prix,Mercedes,102,-1.576902075010712
+14,Spanish Grand Prix,Racing Bulls,96,0.31804445052348307
+14,Spanish Grand Prix,Red Bull Racing,103,-1.0185448200300338
+14,Spanish Grand Prix,Williams,80,1.5668003251508058
+15,Azerbaijan Grand Prix,Alpine,53,-0.29037566496938993
+15,Azerbaijan Grand Prix,Aston Martin,23,2.138993682105367
+15,Azerbaijan Grand Prix,Audi,71,0.49626862177776637
+15,Azerbaijan Grand Prix,Cadillac,68,1.4918312486765346
+15,Azerbaijan Grand Prix,Ferrari,74,-0.7563316818048247
+15,Azerbaijan Grand Prix,Haas F1 Team,70,0.08267779173792972
+15,Azerbaijan Grand Prix,McLaren,64,-0.7113189810425855
+15,Azerbaijan Grand Prix,Mercedes,73,-1.1149614405338653
+15,Azerbaijan Grand Prix,Racing Bulls,71,0.250299670706666
+15,Azerbaijan Grand Prix,Red Bull Racing,74,-1.101189926440989
+15,Azerbaijan Grand Prix,Williams,59,0.2434491479279808
+16,Bahrain Grand Prix,Alpine,56,0.05952227576004039
+16,Bahrain Grand Prix,Aston Martin,63,0.1868795961459211
+16,Bahrain Grand Prix,Audi,64,0.43618694097069277
+16,Bahrain Grand Prix,Cadillac,28,2.07754132644993
+16,Bahrain Grand Prix,Ferrari,61,-0.9133426381644902
+16,Bahrain Grand Prix,Haas F1 Team,57,0.3024505256648137
+16,Bahrain Grand Prix,McLaren,64,-0.21311378398857023
+16,Bahrain Grand Prix,Mercedes,62,-1.3484214255942617
+16,Bahrain Grand Prix,Racing Bulls,67,0.31601905016245135
+16,Bahrain Grand Prix,Red Bull Racing,68,-1.1626320678454918
+16,Bahrain Grand Prix,Williams,59,0.6878139941266421
+17,Singapore Grand Prix,Alpine,78,0.1348456786056042
+17,Singapore Grand Prix,Aston Martin,78,1.311454885012905
+17,Singapore Grand Prix,Audi,61,-0.1400889616033544
+17,Singapore Grand Prix,Cadillac,101,2.526282444712816
+17,Singapore Grand Prix,Ferrari,103,-1.4921613670253442
+17,Singapore Grand Prix,Haas F1 Team,101,0.15729051762879065
+17,Singapore Grand Prix,McLaren,99,-1.311552497878809
+17,Singapore Grand Prix,Mercedes,101,-0.7494010933884798
+17,Singapore Grand Prix,Racing Bulls,106,0.02938751438794624
+17,Singapore Grand Prix,Red Bull Racing,106,-1.333954765897499
+17,Singapore Grand Prix,Williams,102,0.7636686736401109
+18,United States Grand Prix,Alpine,73,0.12964479276329569
+18,United States Grand Prix,Aston Martin,81,0.3469337893965345
+18,United States Grand Prix,Audi,89,0.1555396027757754
+18,United States Grand Prix,Cadillac,86,1.6950030774760028
+18,United States Grand Prix,Ferrari,87,-1.6445829309812614
+18,United States Grand Prix,Haas F1 Team,58,0.6554106128438244
+18,United States Grand Prix,McLaren,87,-0.7804607491630814
+18,United States Grand Prix,Mercedes,88,-1.0776405328530527
+18,United States Grand Prix,Racing Bulls,90,0.0
+18,United States Grand Prix,Red Bull Racing,89,-1.0797614203626411
+18,United States Grand Prix,Williams,80,0.9611512466825457
+19,Mexico City Grand Prix,Alpine,110,0.056380516795860064
+19,Mexico City Grand Prix,Aston Martin,2,0.593673497621101
+19,Mexico City Grand Prix,Audi,107,0.3081747730904898
+19,Mexico City Grand Prix,Cadillac,90,1.1840693627020475
+19,Mexico City Grand Prix,Ferrari,114,-1.3530762936912852
+19,Mexico City Grand Prix,Haas F1 Team,88,0.5600563816771793
+19,Mexico City Grand Prix,McLaren,110,-0.6935571254684942
+19,Mexico City Grand Prix,Mercedes,115,-1.1254643906466342
+19,Mexico City Grand Prix,Racing Bulls,103,0.0
+19,Mexico City Grand Prix,Red Bull Racing,112,-0.9588216014487738
+19,Mexico City Grand Prix,Williams,106,0.7994298706166372
+20,São Paulo Grand Prix,Alpine,121,0.3268080443049979
+20,São Paulo Grand Prix,Aston Martin,84,0.4799521361653526
+20,São Paulo Grand Prix,Audi,117,0.3485714340646102
+20,São Paulo Grand Prix,Cadillac,61,1.7750788275137153
+20,São Paulo Grand Prix,Ferrari,119,-0.4453336046025403
+20,São Paulo Grand Prix,Haas F1 Team,112,0.8788026803453075
+20,São Paulo Grand Prix,McLaren,122,-1.336601243960457
+20,São Paulo Grand Prix,Mercedes,122,-0.9583731549325798
+20,São Paulo Grand Prix,Racing Bulls,122,-0.10884570457683954
+20,São Paulo Grand Prix,Red Bull Racing,121,-1.3865131909927
+20,São Paulo Grand Prix,Williams,113,1.0107824191471113
+21,Las Vegas Grand Prix,Alpine,80,-0.2512337497999917
+21,Las Vegas Grand Prix,Aston Martin,76,1.7625308201016052
+21,Las Vegas Grand Prix,Audi,78,0.2004120867191083
+21,Las Vegas Grand Prix,Cadillac,55,1.4582221371816364
+21,Las Vegas Grand Prix,Ferrari,79,-0.34441762805958237
+21,Las Vegas Grand Prix,Haas F1 Team,77,0.6963128671765597
+21,Las Vegas Grand Prix,McLaren,80,-0.3912853509430071
+21,Las Vegas Grand Prix,Mercedes,79,-0.3531724095571659
+21,Las Vegas Grand Prix,Racing Bulls,55,0.0
+21,Las Vegas Grand Prix,Red Bull Racing,76,-0.35010669961453583
+21,Las Vegas Grand Prix,Williams,39,-0.12730161316604205
+22,Qatar Grand Prix,Alpine,99,0.2588237896669678
+22,Qatar Grand Prix,Aston Martin,47,1.1483400667486459
+22,Qatar Grand Prix,Audi,100,0.11807231328241938
+22,Qatar Grand Prix,Cadillac,95,2.841513964076197
+22,Qatar Grand Prix,Ferrari,102,-1.1709991413966314
+22,Qatar Grand Prix,Haas F1 Team,99,0.5330011319874696
+22,Qatar Grand Prix,McLaren,103,-1.203324225865212
+22,Qatar Grand Prix,Mercedes,103,-1.7875034156116145
+22,Qatar Grand Prix,Racing Bulls,59,0.0
+22,Qatar Grand Prix,Red Bull Racing,101,-1.2217235595448603
+22,Qatar Grand Prix,Williams,99,0.9858322152229828
+23,Abu Dhabi Grand Prix,Alpine,99,0.18201875344731608
+23,Abu Dhabi Grand Prix,Aston Martin,97,0.993515313499536
+23,Abu Dhabi Grand Prix,Audi,81,0.1425688717318778
+23,Abu Dhabi Grand Prix,Cadillac,69,2.0994181802092737
+23,Abu Dhabi Grand Prix,Ferrari,97,-0.9577832551124907
+23,Abu Dhabi Grand Prix,Haas F1 Team,98,0.1779326460081028
+23,Abu Dhabi Grand Prix,McLaren,99,-0.5856798246824461
+23,Abu Dhabi Grand Prix,Mercedes,96,-1.1955144380215712
+23,Abu Dhabi Grand Prix,Racing Bulls,50,0.39438232924445266
+23,Abu Dhabi Grand Prix,Red Bull Racing,95,-0.9123811974513742
+23,Abu Dhabi Grand Prix,Williams,96,0.5631128630608293

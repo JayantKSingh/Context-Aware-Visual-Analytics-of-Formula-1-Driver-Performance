@@ -1,0 +1,26 @@
+StandingPosition,Driver,DriverFullName,Nationality,Team,ConstructorRaw,ChampionshipPoints,Wins
+1,ANT,Andrea Kimi Antonelli,Italian,Mercedes,Mercedes,442.0,10
+2,VER,Max Verstappen,Dutch,Red Bull Racing,Red Bull,341.0,5
+3,RUS,George Russell,British,Mercedes,Mercedes,294.0,3
+4,NOR,Lando Norris,British,McLaren,McLaren,284.0,3
+5,HAM,Lewis Hamilton,British,Ferrari,Ferrari,283.0,1
+6,LEC,Charles Leclerc,Monegasque,Ferrari,Ferrari,262.0,1
+7,PIA,Oscar Piastri,Australian,McLaren,McLaren,200.0,0
+8,HAD,Isack Hadjar,French,Red Bull Racing,Red Bull,130.0,0
+9,LAW,Liam Lawson,New Zealander,Racing Bulls,RB F1 Team,91.0,0
+10,GAS,Pierre Gasly,French,Alpine,Alpine F1 Team,54.0,0
+11,LIN,Arvid Lindblad,British,Racing Bulls,RB F1 Team,38.0,0
+12,COL,Franco Colapinto,Argentine,Alpine,Alpine F1 Team,35.0,0
+13,BEA,Oliver Bearman,British,Haas F1 Team,Haas F1 Team,24.0,0
+14,BOR,Gabriel Bortoleto,Brazilian,Audi,Audi,15.0,0
+15,HUL,Nico Hülkenberg,German,Audi,Audi,14.0,0
+16,SAI,Carlos Sainz,Spanish,Williams,Williams,11.0,0
+17,OCO,Esteban Ocon,French,Haas F1 Team,Haas F1 Team,7.0,0
+18,ALO,Fernando Alonso,Spanish,Aston Martin,Aston Martin,7.0,0
+19,ALB,Alexander Albon,Thai,Williams,Williams,5.0,0
+20,TSU,Yuki Tsunoda,Japanese,Racing Bulls,RB F1 Team,1.0,0
+21,HIR,Ryo Hirakawa,Japanese,Haas F1 Team,Haas F1 Team,1.0,0
+22,STR,Lance Stroll,Canadian,Aston Martin,Aston Martin,0.0,0
+23,BOT,Valtteri Bottas,Finnish,Cadillac,Cadillac F1 Team,0.0,0
+24,PER,Sergio Pérez,Mexican,Cadillac,Cadillac F1 Team,0.0,0
+25,CAM,Rafael Camara,Brazilian,Haas F1 Team,Haas F1 Team,0.0,0

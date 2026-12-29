@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{url}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+
+\title{\textbf{A Context-Aware Visual Analytics of Formula 1 Driver Performance: Race Pace, Consistency and Qualifying-to-Race Differences Across the 2026 Season}}
+\author{\textbf{Jayant Kumar Singh (263000106)} \quad|\quad \textbf{Sonu Kumar Singh (263000119)} \\[6pt]
+\small Research Domain: Formula 1 Motorsport Analytics \\
+\small 2026 FIA Formula 1 World Championship (23 Grands Prix, March--December 2026)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conventional Formula 1 comparisons rely mainly on World Drivers' Championship (WDC) points, race finishing positions, qualifying ranks, and single fastest laps. These metrics are easy to read, but they mix driver execution with car performance, tyre strategy, weather shifts, and race interruptions such as Safety Cars. This study builds a reproducible, context-aware visual analytics framework for the 2026 Formula 1 season (23 Grands Prix, 26,909 raw Race laps, 7,672 raw Qualifying laps, 25 drivers, and 11 constructors), combining lap timing, weather, and race-control records from \texttt{TracingInsights/\allowbreak 2026} with official classifications from Jolpica-F1.
+
+Transparent boolean filtering retains 21,401 clean green-flag Race laps (79.53\%). From these clean laps, we calculate lap-matched field pace deltas, strict compound-and-tyre-age-matched pace deltas, \texttt{(Round, Team, lap)} teammate comparisons, fuel-and-wear-detrended intra-stint consistency (scaled MAD, IQR, and CV), and normalized qualifying-to-race metrics. As an extension, we also process a selective high-frequency telemetry archive (7,470 laps, 4,872,698 samples, $\sim$410~MB Parquet) covering all 23 Qualifying sessions (493 push laps) and eight benchmark Race events (6,977 clean laps).
+
+Kruskal-Wallis tests confirm that constructor differences explain most clean race pace variance ($\eta^2_H = 0.857$, $p = 5.50 \times 10^{-41}$), while Safety Car periods slow running by a median $+42.4\%$ relative to green-flag medians. Qualifying position strongly predicts classified finishes ($\rho = 0.8248$, $p = 1.35 \times 10^{-101}$). However, paired teammate tests expose strong Saturday-to-Sunday shifts: Andrea Kimi Antonelli (\texttt{ANT}) outpaced Mercedes teammate George Russell (\texttt{RUS}) by $-0.289\%$ in race pace ($p = 0.00015$) despite a near-even qualifying record ($p = 0.656$). Combining race pace, consistency, qualifying, and race execution into the proposed \emph{2026 Context-Aware Driver Performance Index (CADPI)} for the 22 drivers with $\ge 10$ starts, Max Verstappen (\texttt{VER}, Red Bull Racing) ranks first overall (84.63) ahead of 2026 champion \texttt{ANT} (\#2, 73.96) and Lando Norris (\texttt{NOR}, \#3, 67.24). This top-two ordering remains invariant across seven weighting scenarios, three execution variants, exploratory telemetry-augmented \texttt{CADPI-T} ($\rho = 0.9661$), and 100\% of 1,000 Monte Carlo $\pm 10\%$ weight perturbations. All outputs connect to eight core publication figures, two interactive HTML plots, and a seven-page interactive Streamlit dashboard.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Formula 1, Visual Analytics, Context-Aware Evaluation, Race Pace, Driver Consistency, Qualifying-to-Race Analysis, Teammate Comparison, Telemetry Analytics, Sensitivity Analysis, 2026 Season.
+
+\section{Introduction}
+Formula 1 is a multivariate sport in which 22 cars compete across 23 circuits that differ in lap length, corner layout, surface grip, and weather. Public standings usually evaluate drivers using World Drivers' Championship (WDC) points, finishing positions, qualifying results, or fastest lap times. Yet those summary metrics compress an entire race weekend into a single value and treat all laps as directly comparable.
+
+In practice, every lap time reflects surrounding race context. A slow lap can result from a pit-lane entry, a Safety Car queue, worn tyres, or wet asphalt rather than driver mistakes. Meanwhile, a midfield driver finishing P14 every Sunday may outperform their teammate consistently while earning zero championship points. Across the 2026 season---featuring 23 Grands Prix, two Spanish events (\texttt{Barcelona Grand Prix} and \texttt{Spanish Grand Prix} at Madring), a wet-to-dry Sepang-hosted \texttt{Bahrain Grand Prix in Malaysia}, and mid-season driver substitutions---comparing raw outcomes without context can mislead analysts.
+
+This study develops an explainable, reproducible visual analytics pipeline to evaluate 2026 Formula 1 driver performance across four dimensions: context-aware race pace, intra-stint consistency, qualifying-to-race translation, and a multi-dimensional composite ranking (\texttt{CADPI}). The research addresses four specific problems in conventional motorsport evaluation:
+\begin{enumerate}
+    \item Points and finishing positions conflate driver skill with chassis speed, as constructor differences explain roughly 86\%--88\% of result variance~\cite{bell2016formula,vankesteren2023bayesian}.
+    \item Unfiltered lap averages mix clean green laps with pit stops, Lap 1 traffic, Yellow flags, Virtual Safety Cars (VSC), and Safety Cars.
+    \item Raw lap times in seconds cannot be compared across circuits ($\sim$81~s at Monza vs.\ $>$105~s at Spa), tyre compounds, or fuel loads.
+    \item Single metrics miss trade-offs between Saturday qualifying speed, Sunday race smoothness, and position recovery.
+\end{enumerate}
+
+Accordingly, this paper evaluates five core research questions:
+\begin{itemize}
+    \item \textbf{RQ1:} How does clean green-flag race pace vary across drivers and teams once circuit length, interruptions, and tyre conditions are controlled?
+    \item \textbf{RQ2:} How consistent are drivers within stints, across compounds, and across events when fuel burn and tyre wear trends are removed?
+    \item \textbf{RQ3:} How strongly do qualifying pace and starting grid position translate into Sunday race pace and finishing outcomes, especially relative to teammates?
+    \item \textbf{RQ4:} To what extent do track conditions, weather, and tyre wear alter observed pace comparisons?
+    \item \textbf{RQ5:} How robustly does a multi-dimensional index (\texttt{CADPI}) rank drivers compared with official WDC points under alternative weightings and exploratory high-frequency telemetry?
+\end{itemize}
+
+Rather than building black-box predictive machine learning models, the project prioritizes transparent formulas, statistical tests at proper aggregation units, and interactive visual exploration across a seven-page dashboard.
+
+\section{Background and Related Work}
+A standard Formula 1 Grand Prix weekend includes Practice sessions, three-part Qualifying (\texttt{Q1}, \texttt{Q2}, \texttt{Q3}), Sprint events on six weekends, and the main Sunday Grand Prix. Qualifying measures single-lap peak speed on minimal fuel and fresh soft tyres, while the Grand Prix evaluates sustained pace, tyre preservation, and racecraft over $\sim$305~km. FastF1 timing records label track states (\texttt{'1'} Green, \texttt{'2'} Yellow, \texttt{'4'} Safety Car, \texttt{'5'} Red Flag, \texttt{'6'/'7'} VSC) alongside tyre compound (\texttt{SOFT}, \texttt{MEDIUM}, \texttt{HARD}, \texttt{INTERMEDIATE}) and tyre age (\texttt{life}). Because teammates share essentially the same car and power unit on a given weekend, within-team baselines offer practical control against constructor differences, though asymmetric upgrades and split pit strategies still occur.
+
+We reviewed 18 peer-reviewed publications (2008--2026) spanning driver-constructor modeling, tyre strategy, qualifying translation, visual analytics, and composite ranking theory~\cite{bell2016formula,vankesteren2023bayesian,fry2026benchmarking,cappello2025statespace,todd2025explainable,heilmeier2020virtual,heine2023optimization,sasikumar2025datadriven,fieni2025benchmarking,brennand2026optimization,weissbock2025qualifying,grover2022qualifying,faria2024podium,lampprecht2019visual,perin2018sports,nardo2008handbook,du2021survey,bastin2025nascar}, plus the primary data repository~\cite{tracinginsights2026}. Table~\ref{tab:litreview} summarizes the four main research streams.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of related research streams in motorsport and sports visual analytics.}
+\label{tab:litreview}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}*{5}{>{\RaggedRight\arraybackslash}p{2.9cm}}@{}}
+\toprule
+\textbf{Thematic Stream} & \textbf{Papers} & \textbf{Main Methods} & \textbf{Key Takeaways} & \textbf{Gaps vs.\ This Study} \\
+\midrule
+Driver vs.\ Constructor & \cite{bell2016formula,vankesteren2023bayesian,fry2026benchmarking} & Multilevel models; Bayesian logit & Car tier drives $\sim$86\%--88\% of variance & Race-end finishes only; lacks lap/tyre context \\
+Tyre \& Strategy & \cite{cappello2025statespace,todd2025explainable,heilmeier2020virtual,heine2023optimization,sasikumar2025datadriven,fieni2025benchmarking,brennand2026optimization} & Skewed-$t$ state-space; ML; DP/GA & Heavy-tailed residuals justify MAD; SC/temp shift wear & Focuses on pit calls rather than driver ranking \\
+Qualifying-to-Race & \cite{weissbock2025qualifying,grover2022qualifying} & Ordinal regression; Spearman $\rho$ & Grid strongly predicts race finishes & Rank-only; lacks normalized qual-vs-race deltas \\
+Rankings \& Vis.\ Analytics & \cite{faria2024podium,lampprecht2019visual,perin2018sports,nardo2008handbook,du2021survey,bastin2025nascar} & Network centrality; Linked views; OECD MCDA & Linked views expose patterns; weights need testing & Pre-telemetry datasets; lacks CADPI sensitivity checks \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Earlier work examined these elements separately. Multilevel ranking models analyze final classifications without lap-level tyres or track conditions~\cite{bell2016formula,vankesteren2023bayesian}, while tyre studies optimize single-race pit calls~\cite{cappello2025statespace,todd2025explainable,sasikumar2025datadriven}. Interactive visualization tools like Lampprecht et al.~\cite{lampprecht2019visual} explored historical lap timing without modern tyre, weather, telemetry, or sensitivity checks. This research addresses that integration gap: combining 23-round clean pace matching, detrended stint consistency, teammate normalization, selective high-frequency telemetry, OECD-style weight sensitivity, and a seven-page dashboard inside one reproducible open workflow.
+
+\section{Dataset and Preprocessing}
+\subsection{Sources and Season Coverage}
+Lap timing, weather, corner geometry, and race-control files come from \texttt{TracingInsights/\allowbreak 2026} (Apache-2.0 License)~\cite{tracinginsights2026}. Official post-penalty starting grids (\texttt{grid == 0} marking pit-lane starts), classified race finishes, Q1/Q2/Q3 times, and final championship points come from the Jolpica-F1 API (\texttt{data/raw/\allowbreak jolpica\_2026}).
+
+Coverage audits confirm 23/23 Grands Prix from March 8, 2026 (Australia) to December 6, 2026 (Abu Dhabi), with zero missing Qualifying or Race sessions. Pre-Season Testing and six Sprint sessions are excluded from the primary pipeline. The season includes 25 unique drivers across 11 constructors (506 Race entries, 501 Qualifying entries), totaling 26,909 raw Race laps and 7,672 raw Qualifying laps (2,241 valid push laps within 107\% of session best). Mid-season seat changes occurred at Red Bull/Racing Bulls (\texttt{LAW} drove Rounds 12--14 at Red Bull replacing \texttt{HAD}, while \texttt{TSU} drove Rounds 12--14 at Racing Bulls) and Haas (\texttt{OCO} Rounds 1--18, \texttt{HIR} Round 19, \texttt{CAM} Rounds 20--23). Team and event naming differences were harmonized across both sources, with zero Qualifying best-lap mismatches $>0.01$~s across 501 paired entries.
+
+\subsection{Transparent Race Lap Filtering}
+No lap observations are silently discarded (Notebook~01). Every raw Race lap carries explicit boolean flags partitioning all 26,909 laps into 11 mutually exclusive categories (Table~\ref{tab:funnel}).
+
+\begin{table}[htbp]
+\centering
+\caption{Mutually exclusive filtering taxonomy across all 26,909 raw 2026 Race laps.}
+\label{tab:funnel}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Classification Category} & \textbf{Lap Count} & \textbf{Share (\%)} & \textbf{Analytical Role} \\
+\midrule
+\textbf{Clean Green-Flag Laps (Retained)} & \textbf{21,401} & \textbf{79.53} & Primary Race Pace \& Consistency dataset \\
+Safety Car Periods (\texttt{status} \texttt{'4'}) & 1,333 & 4.95 & Track-condition context analysis \\
+Pit-In / Pit-Out Laps (\texttt{pin}/\texttt{pout} set) & 1,117 & 4.15 & Excluded (pit-lane speed limit) \\
+Virtual Safety Car (\texttt{status} \texttt{'6'}/\texttt{'7'}) & 1,038 & 3.86 & Track-condition context analysis \\
+Yellow Flag Sectors (\texttt{status} \texttt{'2'}) & 897 & 3.33 & Track-condition context analysis \\
+Lap 1 Standing Start (\texttt{lap == 1}) & 409 & 1.52 & Excluded (launch congestion) \\
+Steward Deleted (\texttt{del == True}) & 391 & 1.45 & Excluded (track-limit infringement) \\
+Invalid / Null Timing (\texttt{time} null) & 179 & 0.67 & Incomplete crash/retirement laps \\
+Red Flag Affected (\texttt{status} \texttt{'5'}) & 76 & 0.28 & Excluded (session neutralized) \\
+Statistical Pace Outliers ($0.93\times$--$1.07\times$) & 44 & 0.16 & Per-\texttt{(Round,Driver,Compound)} outliers \\
+Timing Sync Anomaly (\texttt{iacc == False}) & 24 & 0.09 & Unsynced sectors (e.g., Monza Lap 5) \\
+\midrule
+\textbf{Total Raw Race Laps} & \textbf{26,909} & \textbf{100.00} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Screening outliers within each \texttt{(Round,\allowbreak Driver,\allowbreak Compound)} group prevents wet \texttt{INTERMEDIATE} laps from being dropped falsely against dry slicks across the four wet or mixed events. Comparing the $0.93\times$--$1.07\times$ screen against a Robust Modified Z-Score ($|\text{time} - \text{median}| > 4.5 \times \max(1.4826 \times \text{MAD}, 0.01 \times \text{median})$ outside $\pm 3\%$, flagging 76 laps) changed driver median deltas by at most 0.00554\% with Spearman $\rho = 1.000000$.
+
+\section{Methodology}
+\subsection{System Pipeline and Dashboard Architecture}
+The modular Python workflow runs across seven sequential Jupyter notebooks in \texttt{notebooks/} (Notebooks~01 through~07), separating immutable raw data, cleaned CSV and partitioned Parquet caches, shared dashboard telemetry helpers (\texttt{src/helpers.py}), eight core 300-DPI static figures plus two interactive HTML plots, and a seven-page Streamlit dashboard (\texttt{dashboard/app.py}). Figure~\ref{fig:arch} answers how raw timing, classification, and high-frequency sensor files are integrated without contaminating primary metrics. A multi-stage directed flowchart was chosen so data provenance, exclusion checks, and the parallel telemetry branch can be traced sequentially across Notebooks~01--07. It shows six stages running from multi-source ingestion and 11-category filtering down to CADPI sensitivity verification, statistical tests, and the seven-page dashboard.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig26_methodology_architecture_diagram.png}
+\caption{Six-stage visual analytics workflow across Notebooks~01--07 linking raw 2026 JSON datasets, boolean cleaning, pace/consistency metrics, CADPI sensitivity checks, statistical tests, and the seven-page Streamlit app.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Performance Metrics and Statistical Controls}
+\begin{enumerate}
+    \item \textbf{Lap-Matched Field Pace Delta:} To control circuit length, race fuel burn, and drying track evolution simultaneously, each clean green lap $l$ in Round $r$ with $\ge 5$ clean cars is expressed relative to the same-lap field median:
+    \begin{equation}
+        \Delta^{\text{field}}_{r,d,l} = 100 \times \frac{t_{r,d,l} - \operatorname{median}_{j}(t_{r,j,l})}{\operatorname{median}_{j}(t_{r,j,l})}.
+    \end{equation}
+    Negative percentages represent faster pace. To verify whether compound or tyre wear biases this baseline, we also test a stricter \emph{Compound + Tyre-Age Matched Delta}, matching peers on identical \texttt{(Round, lap, compound)} within $\pm 5$ laps of tyre age (\texttt{life}).
+    \item \textbf{Detrended Stint Consistency:} Steady fuel burn and tyre wear drift lap times monotonically within a stint. Therefore, inside every clean stint ($\ge 6$ clean laps), we fit a linear regression (\texttt{time \textasciitilde{} lap}) and compute the \emph{Detrended Stint Scaled MAD}:
+    \begin{equation}
+        \text{Scaled MAD} = 1.4826 \times \operatorname{median}\!\left(|e_i - \operatorname{median}(e)|\right),
+    \end{equation}
+    where $e_i$ are within-stint regression residuals in seconds, reported alongside IQR, CV (\%), and cross-event pace standard deviation.
+    \item \textbf{Qualifying-to-Race and Teammate Normalization:} Best qualifying times are normalized per round as percentage deltas against the event qualifying median. Pit-lane starts (\texttt{grid == 0}) are assigned $\text{max\_grid} + 1$ to calculate \texttt{PositionsGained} on classified finishes ($N = 408$, of which $404$ carry official Qualifying positions). For teammate control, drivers are paired within \texttt{(Round, Team)} on identical green Race laps and shared Qualifying rounds.
+    \item \textbf{Statistical Testing Units:} To avoid pseudoreplication across 21,401 laps or 4.87~million telemetry samples, inferential tests (\texttt{notebooks/05\_driver\_ranking\_cadpi.ipynb}) run strictly at aggregated units: event ($N = 23$), event-team ($N = 252$), dry stint ($N = 1,017$), event-driver pairs (Wilcoxon signed-rank), or eligible season drivers ($N = 22$, bootstrap 95\% Spearman CIs over 2,000 resamples).
+\end{enumerate}
+
+Algorithm~\ref{alg:pace} summarizes how the clean laps, the pace delta, and the stint consistency are computed.
+
+\begin{algorithm}[htbp]
+\caption{Context-aware race pace and stint consistency}
+\label{alg:pace}
+\begin{algorithmic}[1]
+\Require Race laps $L$ with time, lap number, status, tyre compound, tyre age, pit and timing flags
+\Ensure Pace delta $\Delta^{\text{field}}$ per clean lap and detrended scaled MAD per stint
+\State Flag every lap in $L$ with Boolean columns; no row is deleted
+\State $C \gets$ laps with valid time, not steward-deleted, not FastF1-generated (\texttt{ff1G = False}), not Lap~1, not a pit lap, accurate timing (\texttt{iacc = True}), and green status
+\For{each group $(r, d, c)$ of Round, Driver, Compound in $C$}
+    \State $m \gets \operatorname{median}(t)$ of the group
+    \State Flag and exclude pace outliers with $t < 0.93\,m$ or $t > 1.07\,m$
+\EndFor
+\For{each Round $r$ and lap number $l$ with at least 5 clean cars}
+    \State $M_{r,l} \gets \operatorname{median}_j(t_{r,j,l})$
+    \State $\Delta^{\text{field}}_{r,d,l} \gets 100 \times (t_{r,d,l} - M_{r,l}) / M_{r,l}$ for every driver $d$
+\EndFor
+\For{each stint in \texttt{(Round, Driver, Team, Stint, Compound)} with at least 6 clean laps}
+    \State Fit a linear regression $t \sim \text{lap}$ and take the residuals $e_i$
+    \State $\text{MAD}_{\text{stint}} \gets 1.4826 \times \operatorname{median}(|e_i - \operatorname{median}(e)|)$
+\EndFor
+\State Aggregate to median per event (requiring $\ge 5$ clean laps per event for pace), then median per driver across events
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Context-Aware Driver Performance Index (CADPI)}
+To guard against small-sample extremes, CADPI includes the 22 drivers with $\ge 10$ race starts (excluding substitutes \texttt{CAM}: 4, \texttt{TSU}: 3, \texttt{HIR}: 1; invariant across 8, 10, and 12-start cutoffs). Each sub-metric is oriented so higher values indicate stronger performance and scaled linearly onto $[0, 100]$ via Min-Max normalization (validated against Z-score standardization at $\rho = 0.9774$):
+\begin{itemize}
+    \item \textbf{Race Pace (35\%):} 50\% Field-Relative Clean Pace $+$ 50\% Teammate-Relative Clean Pace.
+    \item \textbf{Race Consistency (25\%):} 50\% Detrended Stint MAD $+$ 25\% Field-Delta MAD $+$ 25\% Cross-Event Pace SD.
+    \item \textbf{Qualifying Performance (20\%):} 40\% Field-Relative Qualifying Pace $+$ 40\% Teammate Qualifying Delta $+$ 20\% Qualifying H2H Win Rate.
+    \item \textbf{Race Execution (20\%):} 40\% Classified Positions Gained $+$ 40\% Teammate Classified Race Win Rate $+$ 20\% Mean Net Overtakes.
+\end{itemize}
+CADPI is proposed as a transparent analytical indicator rather than an official championship ranking. Stability is tested across seven structured weight scenarios, three alternative Race Execution variants, and 1,000 Monte Carlo perturbations ($\pm 10\%$ around baseline weights).
+
+Algorithm~\ref{alg:cadpi} lists the full ranking and sensitivity procedure.
+
+\begin{algorithm}[htbp]
+\caption{CADPI computation and sensitivity testing}
+\label{alg:cadpi}
+\begin{algorithmic}[1]
+\Require Driver-level metrics from Algorithm~\ref{alg:pace}, qualifying deltas, teammate results, positions gained, net overtakes
+\Ensure CADPI score and rank per eligible driver, with rank stability under changed weights
+\State Keep drivers with at least 10 race starts ($N = 22$)
+\State $w \gets (0.35,\,0.25,\,0.20,\,0.20)$ for Race Pace, Consistency, Qualifying, Race Execution
+\For{each sub-metric $x$ of the four dimensions}
+    \If{lower values are better (pace delta, MAD, SD)}
+        \State $x \gets -x$
+    \EndIf
+    \State $s \gets 100 \times (x - \min x) / (\max x - \min x)$
+\EndFor
+\For{each dimension $k$}
+    \State $S_k \gets$ weighted sum of its scaled sub-metrics (weights as listed in this section)
+\EndFor
+\State $\text{CADPI}_d \gets \sum_k w_k \, S_{k,d}$; rank drivers in descending order
+\State Repeat across 7 weight/teammate scenarios and 3 alternative Race Execution definitions
+\For{$i = 1$ to $1000$}
+    \State Draw $\tilde{w} \gets \operatorname{clip}(w + U(-0.10,\,0.10),\,0.05,\,0.70)$
+    \State Normalize $w' \gets \tilde{w} / \sum_k \tilde{w}_k$
+    \State Rank drivers by $\sum_k w'_k S_{k,d}$ and store the ranks
+\EndFor
+\State Report Spearman $\rho$ (with Kendall's $\tau$ and max shift) for scenarios/variants, plus min--max/P05--P95 rank bands and top-1/top-3 share across Monte Carlo runs
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Interactive Visual Analytics Dashboard}
+A seven-page Streamlit dashboard (\texttt{dashboard/app.py}) reads processed CSVs and lazy-loads Parquet telemetry partitions across: (1) \emph{Season Overview}, (2) \emph{Race Pace}, (3) \emph{Driver Consistency}, (4) \emph{Qualifying vs.\ Race}, (5) \emph{Contextual Analysis}, (6) \emph{Overall Driver Ranking} (interactive weight and teammate-share sliders), and (7) \emph{Driver Telemetry Analysis}.
+
+\section{Results}
+\subsection{Context-Aware Race Pace and Cross-Event Trends (RQ1, RQ4)}
+Constructor differences account for most clean pace variance across the 23 Grands Prix (Kruskal-Wallis $H = 216.60$, $p = 5.50 \times 10^{-41}$, $\eta^2_H = 0.857$, $N = 252$ event-team medians). Figure~\ref{fig:team} answers how strongly car tier shapes lap times across constructors. Horizontal boxplots sorted by season median were chosen to display both central team pace and race-to-race dispersion cleanly against the zero-percent field baseline. It shows a clear four-team front group led by Mercedes ($-1.470\%$) and Ferrari ($-1.329\%$), followed by Red Bull Racing ($-1.101\%$) and McLaren ($-1.028\%$), separated from Racing Bulls ($+0.090\%$) down to Cadillac ($+1.893\%$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{../figures/fig02_team_performance_comparison.png}
+\caption{Event-level clean green-flag race pace distributions across all 11 constructors and 23 Grands Prix (negative = faster than field median).}
+\label{fig:team}
+\end{figure}
+
+Figure~\ref{fig:heatmap} answers whether driver pace remains steady across different circuit types over the season. A diverging green-to-red matrix heatmap (\texttt{Driver} $\times$ \texttt{Round}, ordered by overall CADPI rank) was chosen because 22 drivers across 23 events create 506 cells that would overlap in line charts. It highlights Mercedes' strength across high-speed tracks, Red Bull's consistency with \texttt{VER} across varying layouts, and isolated midfield spikes such as \texttt{GAS} and \texttt{HUL} on low-downforce or mixed-weather weekends.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig03_event_pace_heatmap.png}
+\caption{Driver-by-event median clean green-flag pace delta (\%) across Rounds 1--23 (green = faster than field; blank = DNF or $<$5 clean green laps).}
+\label{fig:heatmap}
+\end{figure}
+
+On raw field pace medians across events, \texttt{ANT} ($-1.619\%$) edges \texttt{VER} ($-1.311\%$) and \texttt{LEC} ($-1.301\%$). Under strict \texttt{(Round, lap, compound)} and $\pm 5$ lap tyre-age matching, driver ordering correlates at $\rho = 0.9819$ ($p = 6.21 \times 10^{-16}$), yet \texttt{VER} rises to \#1 ($-1.393\%$, 762 matched laps) ahead of \texttt{ANT} (\#2, $-1.301\%$, 1,034 laps) and \texttt{NOR} (\#3, $-0.958\%$). Contextual checks also confirm positive degradation across 1,017 dry stints ($+0.0336\%/\text{lap}$ median slope, Wilcoxon $p = 2.21 \times 10^{-81}$; HARD $+0.0390\%$, MEDIUM $+0.0344\%$, SOFT $+0.0266\%$), while Yellow ($+1.35\%$), VSC ($+17.02\%$), and Safety Car ($+42.41\%$) running confirm why neutralized laps must be filtered before pace scoring. Event-level OLS ($N = 23$) links Safety Car count, rainfall, and track temperature to position volatility ($R^2 = 0.432$, $p = 0.0117$, $\beta_{\text{SC}} = +0.583$, $p = 0.0088$), whereas track temperature alone correlates weakly with median wear slope ($\rho = 0.163$, $p = 0.457$).
+
+\subsection{Driver Consistency (RQ2)}
+After removing linear within-stint trends, Max Verstappen (\texttt{VER}, 0.273~s, CV 0.465\%) and George Russell (\texttt{RUS}, 0.283~s) record the tightest lap-to-lap execution, followed by \texttt{LAW} (0.297~s), \texttt{NOR} (0.315~s), and \texttt{LEC} (0.316~s) (Kruskal-Wallis across 22 drivers: $H = 61.68$, $p = 7.09 \times 10^{-6}$, $\eta^2_H = 0.091$, $N = 471$ event-driver medians). Wet \texttt{INTERMEDIATE} stints ($n = 41$) more than double dispersion (0.737~s) relative to dry slicks (0.344~s, $n = 1,090$).
+
+Figure~\ref{fig:quad_cons} answers whether the fastest drivers are automatically the most consistent, and whether midfield drivers can show elite smoothness despite slower cars. A four-quadrant scatter plot divided at the sample medians was chosen to evaluate pace and variability jointly without collapsing them into one number. Although the two correlate moderately across eligible drivers ($\rho = 0.720$, $p = 0.0002$), Figure~\ref{fig:quad_cons} reveals clear separation: \texttt{VER} anchors the fast-and-consistent bottom-left corner, \texttt{RUS} holds \#2 consistency despite trailing \texttt{ANT} in Sunday pace, and \texttt{LAW} sits inside the bottom-left boundary in a midfield Racing Bulls chassis.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/fig13_pace_vs_consistency_quadrant.png}
+\caption{Clean green race pace delta (\%) versus within-stint detrended scaled MAD (seconds) across all 22 eligible drivers (bottom-left = faster and smoother).}
+\label{fig:quad_cons}
+\end{figure}
+
+\subsection{Qualifying-to-Race Translation and Teammate Comparison (RQ3)}
+Across all 492 valid race starts, qualifying position correlates strongly with race finish ($\rho = 0.7206$), strengthening to $\rho = 0.8248$ (95\% CI [0.781, 0.861], $p = 1.35 \times 10^{-101}$) among classified finishes ($N = 404$). Normalized qualifying pace tracks clean green race pace closely ($\rho = 0.8995$, 95\% CI [0.876, 0.918]). On classified finishes, \texttt{VER} ($+3.05$ positions/race) and \texttt{LIN} ($+1.94$) achieve the highest mean gains, whereas \texttt{RUS} loses $-0.45$ positions per race.
+
+Figure~\ref{fig:quad_tm} answers which drivers extract more relative pace on Saturdays versus Sundays once shared team machinery is controlled. A zero-centered teammate scatter plot was chosen so drivers outperforming their teammate in both sessions fall clearly in the bottom-left quadrant. It shows all-round teammate dominance by \texttt{VER} ($-0.447\%$ race, 16--0 head-to-head, $p = 0.00027$), \texttt{ANT} ($-0.289\%$ race over \texttt{RUS}, 19--3, $p = 0.00015$ despite $p = 0.656$ in qualifying), \texttt{GAS} ($-0.520\%$ Q, $-0.222\%$ R over \texttt{COL}), \texttt{ALO} ($-0.355\%$ Q, $-0.204\%$ R over \texttt{STR}), and \texttt{PER} ($-0.740\%$ season teammate race median; $-0.760\%$ paired median over \texttt{BOT}, $p = 0.00051$), whereas Ferrari teammates \texttt{HAM} and \texttt{LEC} stay statistically balanced ($p = 0.899$ race, $p = 0.545$ qualifying).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/fig20_qual_to_race_quadrant.png}
+\caption{Teammate-relative qualifying pace delta (\%) versus teammate-relative clean race pace delta (\%), highlighting all-round leaders, Sunday risers, and Saturday specialists.}
+\label{fig:quad_tm}
+\end{figure}
+
+\subsection{Overall Driver Performance Ranking (CADPI) and Sensitivity (RQ5)}
+Table~\ref{tab:cadpi} lists the Top 12 eligible drivers on the proposed CADPI index alongside component scores, Race Performance (60\% Pace $+$ 40\% Consistency), Qualifying Performance, and official WDC standings.
+
+\begin{table}[htbp]
+\centering
+\caption{Top 12 eligible drivers on proposed 2026 CADPI vs.\ Race Performance, Qualifying, and official WDC standing.}
+\label{tab:cadpi}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rllrrrrrrrc@{}}
+\toprule
+\textbf{Rank} & \textbf{Drv} & \textbf{Team} & \textbf{CADPI} & \textbf{Pace} & \textbf{Cons} & \textbf{Qual} & \textbf{Exec} & \textbf{Race Rk} & \textbf{Qual Rk} & \textbf{WDC (Diff)} \\
+\midrule
+\textbf{1} & \textbf{VER} & Red Bull Racing & \textbf{84.63} & 85.96 & 84.19 & 77.50 & 89.99 & 1 & 3 & 2 ($+1$) \\
+\textbf{2} & \textbf{ANT} & Mercedes        & \textbf{73.96} & 84.75 & 67.78 & 79.38 & 57.38 & 2 & 2 & 1 ($-1$) \\
+\textbf{3} & \textbf{NOR} & McLaren         & \textbf{67.24} & 73.27 & 67.45 & 76.69 & 46.99 & 3 & 4 & 4 ($+1$) \\
+4 & GAS & Alpine       & 64.36 & 60.88 & 76.14 & 82.38 & 37.72 & 7 & 1 & 10 ($+6$) \\
+5 & LAW & Racing Bulls & 62.91 & 56.21 & 86.21 & 52.46 & 55.93 & 4 & 15 & 9 ($+4$) \\
+6 & HAM & Ferrari      & 62.19 & 69.76 & 62.98 & 64.96 & 45.17 & 6 & 8 & 5 ($-1$) \\
+7 & LEC & Ferrari      & 61.54 & 69.76 & 64.42 & 69.37 & 35.72 & 5 & 6 & 6 ($-1$) \\
+8 & HUL & Audi         & 60.04 & 54.65 & 74.93 & 65.45 & 45.42 & 9 & 7 & 15 ($+7$) \\
+9 & BEA & Haas F1 Team & 59.96 & 55.92 & 58.09 & 73.26 & 56.09 & 12 & 5 & 13 ($+4$) \\
+10 & PIA & McLaren     & 55.69 & 58.20 & 65.27 & 54.75 & 40.28 & 10 & 14 & 7 ($-3$) \\
+11 & LIN & Racing Bulls & 55.23 & 47.36 & 74.42 & 59.30 & 40.92 & 11 & 12 & 11 ($0$) \\
+12 & RUS & Mercedes    & 55.02 & 59.50 & 72.84 & 58.90 & 21.02 & 8 & 13 & 3 ($-9$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:cadpi} answers which dimensions drive each driver's overall score. A horizontal stacked bar chart was chosen so readers can compare total composite length and individual dimension contributions simultaneously across all 22 eligible drivers. It shows \texttt{VER} (84.63) leading \texttt{ANT} (73.96) mainly via consistency (84.19 vs.\ 67.78) and execution (89.99 vs.\ 57.38), while \texttt{GAS} (\#4, 64.36) and \texttt{LAW} (\#5, 62.91) climb into the top five through qualifying (\#1) and consistency (\#2 in consistency score), respectively.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{../figures/fig04_overall_cadpi_leaderboard.png}
+\caption{Proposed 2026 Context-Aware Driver Performance Index (CADPI) stacked across Race Pace (35\%), Consistency (25\%), Qualifying (20\%), and Execution (20\%).}
+\label{fig:cadpi}
+\end{figure}
+
+Figure~\ref{fig:wdc} answers how closely analytical CADPI ranks align with official championship points. A paired dumbbell chart was chosen so the exact gap and direction (\texttt{WDC $-$ CADPI}) between points order and analytical rank are immediately legible per driver. While overall alignment is strong ($\rho = 0.8080$, 95\% CI [0.570, 0.931]), \texttt{RUS} ($-9$), \texttt{HAD} ($-6$), and \texttt{COL} ($-6$) drop due to teammate deficits, whereas \texttt{HUL} ($+7$), \texttt{PER} ($+7$), \texttt{GAS} ($+6$), \texttt{LAW} ($+4$), and \texttt{BEA} ($+4$) rise substantially.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{../figures/fig05_wdc_vs_cadpi_comparison.png}
+\caption{Official 2026 World Drivers' Championship standing (red circles) versus proposed CADPI rank (blue diamonds) across all 22 eligible drivers.}
+\label{fig:wdc}
+\end{figure}
+
+Figure~\ref{fig:sens} answers whether CADPI's ordering is an artifact of hand-picked 35/25/20/20 weights. A side-by-side quantile interval plot (panel a) and rank bump chart (panel b) were chosen to display both continuous Monte Carlo uncertainty ($\pm 10\%$, $N = 1,000$) and discrete weighting scenarios (\texttt{S1}--\texttt{S7}). It proves that \texttt{VER} (\#1) and \texttt{ANT} (\#2) stay invariant across 100.0\% of Monte Carlo trials, all seven weighting scenarios ($\rho \ge 0.9074$), and all three Race Execution variants ($\rho \ge 0.9661$), with \texttt{NOR} holding \#3 in 98.4\% of simulations while midfield positions \#4--\#12 shift by 1--4 ranks.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig25_ranking_sensitivity_uncertainty.png}
+\caption{(a) 1,000-trial Monte Carlo ($\pm 10\%$ weights) min--max and 5th--95th percentile rank intervals; (b) Top-10 rank stability across seven weighting scenarios.}
+\label{fig:sens}
+\end{figure}
+
+\subsection{Extension: Selective Telemetry and Exploratory CADPI-T}
+Auditing \texttt{TracingInsights/2026} confirms 78,550 raw \texttt{*\_tel.json} files (13.836~GB total), with 26,904 Race and 7,667 Qualifying files ($\sim$99.89\% presence). To avoid loading raw archives into RAM, \texttt{notebooks/06\_telemetry.ipynb} (using \texttt{src/helpers.py}) selectively caches 7,470 audited laps (4,872,698 samples, $\sim$410~MB across 663 Parquet partitions): 493 fastest Qualifying laps across all 23 Grands Prix plus 6,977 clean green Race laps across eight benchmark circuits (Rounds 1, 6, 9, 10, 13, 16, 17, 23), while Dashboard Page 7 loads any user-chosen lap on demand.
+
+Schema validation documents a median 7.69~Hz sampling rate (3.57--9.01~Hz), strictly binary \texttt{[0, 1]} \texttt{brake} flags (no brake pressure data), \texttt{throttle} reaching 104.0\% on 14,768 samples (clipped for analysis), static \texttt{drs = 0}, missing GPS coordinates (\texttt{x}, \texttt{y}, \texttt{z}) across 1,042 Monaco Race laps (\texttt{CarDataOnly\_NoGPS}, CarData 100\% intact), and populated \texttt{corners.json} geometry on 21/23 circuits (R14 and R16 lack corner distances).
+
+Across the 21 mapped Qualifying sessions, corner minimum speeds separate cleanly into \texttt{Low} ($\sim$100~km/h), \texttt{Medium} ($\sim$150~km/h), and \texttt{High} ($\sim$210~km/h) regimes, while distance-aligned traces explain within-lap micro-deltas (for instance, \texttt{ANT} braking later into Turn 13 vs.\ \texttt{RUS} in Round 1 Qualifying). Across the eight benchmark Race events, \texttt{LIN} (3.45~km/h), \texttt{PIA} (3.47~km/h), and \texttt{LAW} (3.68~km/h) show the smallest corner minimum-speed SD, while \texttt{VER} records the tightest post-apex throttle pickup SD (9.16~m) and brake-share SD (1.00\%). Corner minimum-speed SD correlates only weakly with lap-time consistency \texttt{Score\_Consistency} ($\rho = -0.322$, $p = 0.143$), showing that fuel burn, traffic lines, and energy deployment cause apex variation even when lap times are steady.
+
+Blending 50\% telemetry repeatability with 50\% baseline Consistency inside the 25\% weight yields an exploratory telemetry index (\texttt{CADPI-T}) covering 22 drivers on the eight benchmark circuits. \texttt{CADPI-T} agrees closely with baseline CADPI ($\rho = 0.9661$, $p = 3.13 \times 10^{-13}$), keeping \texttt{VER} \#1 (82.95) and \texttt{ANT} \#2 (74.49) while placing \texttt{GAS} \#3 (64.92) just ahead of \texttt{NOR} (64.89). Because Race telemetry covers eight circuits rather than all 23 events, \texttt{CADPI-T} remains strictly an exploratory extension.
+
+\section{Discussion}
+Comparing \texttt{VER} (\#1 CADPI) against 2026 champion \texttt{ANT} (\#2 CADPI, \#1 WDC) clarifies the distinction between points-based standings and multi-dimensional analytics. Official Formula 1 points strongly reward winning in the fastest overall car (Mercedes, $-1.470\%$ team pace), enabling \texttt{ANT} to secure 10 victories and 442 points. Yet when strict compound-and-tyre-age pace (\texttt{VER} $-1.393\%$ vs.\ \texttt{ANT} $-1.301\%$), detrended consistency (0.273~s vs.\ 0.335~s), teammate margins, and Sunday position gains ($+3.05$ vs.\ $+1.14$) are combined, \texttt{VER} holds \#1 across every sensitivity check.
+
+Similarly, pairing absolute metrics with teammate baselines reveals patterns points cannot show. Mercedes teammate \texttt{RUS} finished third in WDC points (294~pts) yet dropped nine positions to \#12 on CADPI because he trailed rookie \texttt{ANT} in 19 of 22 paired races ($-0.289\%$, $p = 0.00015$). Conversely, midfield drivers \texttt{GAS} ($+6$), \texttt{HUL} ($+7$), \texttt{LAW} ($+4$), \texttt{BEA} ($+4$), and \texttt{PER} ($+7$) climb markedly once car-tier ceilings are balanced by within-team comparison.
+
+\section{Limitations and Future Work}
+Five primary limitations bound these findings:
+\begin{enumerate}
+    \item \textbf{Incomplete Car-Driver Separation:} Teammate comparisons reduce constructor bias ($\eta^2_H = 0.857$) but cannot remove unequal mid-season upgrades, split strategy calls, or mechanical attrition.
+    \item \textbf{Partial Race Telemetry Coverage:} Pre-processed multi-lap Race telemetry covers eight benchmark circuits ($\sim$410~MB Parquet) rather than all 23 Races (13.84~GB raw), keeping \texttt{CADPI-T} exploratory.
+    \item \textbf{Public Sensor Constraints:} \texttt{brake} is binary \texttt{[0, 1]}, \texttt{drs} is constant 0, fuel load and setup specs are unavailable, Monaco Race omits GPS on 1,042 laps, and Rounds 14 and 16 lack \texttt{corners.json}.
+    \item \textbf{Excluded Scope:} Six Sprint sessions and three partial-season substitutes (\texttt{CAM}, \texttt{TSU}, \texttt{HIR} with $<10$ starts) are omitted from overall season rankings.
+    \item \textbf{Normative Composite Choices:} Baseline 35/25/20/20 weights and linear Min-Max scaling represent justified analytical choices where midfield ranks (\#4--\#12) remain sensitive within 1--4 positions.
+\end{enumerate}
+
+Future work should expand local Parquet Race telemetry across all 23 Grands Prix, evaluate the six 2026 Sprint sessions separately, and integrate multi-year Bayesian teammate networks~\cite{vankesteren2023bayesian} for formal uncertainty intervals across team transfers.
+
+\section{Conclusion}
+This study establishes a reproducible, context-aware visual analytics framework for the 2026 Formula 1 season across 23 Grands Prix, 21,401 clean green-flag laps, 4.87~million selective telemetry samples, eight core publication figures, two interactive plots, and a seven-page Streamlit dashboard. Transparent lap filtering, strict compound-and-tyre-age pace verification ($\rho = 0.9819$), fuel-and-wear-detrended stint consistency, teammate Wilcoxon tests, and 1,000-trial Monte Carlo sensitivity testing show that Max Verstappen (\texttt{VER}, 84.63) ranks first overall on the proposed \texttt{CADPI} index ahead of champion Andrea Kimi Antonelli (\texttt{ANT}, 73.96) and Lando Norris (\texttt{NOR}, 67.24), while exposing standout midfield execution (\texttt{GAS}, \texttt{LAW}, \texttt{HUL}, \texttt{PER}) obscured by official championship points.
+
+\appendix
+\section{Supplementary Material and Interactive Visualizations}
+All project analyses execute sequentially across seven standalone Jupyter notebooks (\texttt{notebooks/\allowbreak 01} through \texttt{notebooks/\allowbreak 07}). Notebook~07 (\texttt{07\_\allowbreak figures.ipynb}) produces the eight core 300-DPI PNG figures (\texttt{fig26}, \texttt{fig02}, \texttt{fig03}, \texttt{fig13}, \texttt{fig20}, \texttt{fig04}, \texttt{fig05}, \texttt{fig25}) shown in Sections~4--5, together with the seven-page Streamlit dashboard (\texttt{dashboard/\allowbreak app.py}) and two standalone interactive Plotly HTML files:
+\begin{itemize}
+    \item \texttt{figures/interactive\_pace\_consistency\_cadpi.html}: Interactive bubble chart mapping clean race pace delta (\%), detrended stint MAD (s), and CADPI Execution score with driver-level hover diagnostics.
+    \item \texttt{figures/interactive\_top6\_season\_trajectory.html}: Interactive round-by-round trajectory comparing the Top 6 CADPI drivers across all 23 Grands Prix.
+\end{itemize}
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

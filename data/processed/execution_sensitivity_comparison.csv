@@ -1,0 +1,5 @@
+ExecutionVariant,Top1,Top3,SpearmanRho_vs_Baseline,MaxRankShift
+Baseline_Exec (40/40/20),VER,"VER, ANT, NOR",1.0,0
+Exec_Alt1_TeammateOnly (100% TmWin),VER,"VER, ANT, NOR",0.9661,4
+Exec_Alt2_OppAdjustedGain (40/40/20),VER,"VER, ANT, NOR",0.9932,2
+Exec_Alt3_NoOvertakes (50/50),VER,"VER, ANT, NOR",0.9842,3

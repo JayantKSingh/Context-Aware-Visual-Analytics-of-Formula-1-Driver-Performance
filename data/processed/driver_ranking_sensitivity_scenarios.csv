@@ -1,0 +1,8 @@
+Scenario,Top1_Driver,Top3_Drivers,SpearmanRho_vs_Baseline,KendallTau_vs_Baseline,MaxRankShift
+S1: Baseline (35/25/20/20),VER,"VER, ANT, NOR",1.0,1.0,0
+S2: Equal Weights (25/25/25/25),VER,"VER, ANT, NOR",0.9853,0.9307,3
+S3: Pace-Heavy (45/20/20/15),VER,"VER, ANT, NOR",0.9864,0.9221,2
+S4: Consistency-Heavy (25/40/15/20),VER,"VER, ANT, LAW",0.974,0.8788,3
+S5: Qualifying-Heavy (25/20/35/20),VER,"VER, ANT, NOR",0.9718,0.8961,4
+S6: Execution-Heavy (30/20/15/35),VER,"VER, ANT, NOR",0.9526,0.8528,5
+S7: Teammate-Emphasis (75% Teammate),VER,"VER, ANT, GAS",0.9074,0.7662,7

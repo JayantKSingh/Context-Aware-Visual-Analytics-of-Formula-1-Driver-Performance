@@ -1,0 +1,13 @@
+ContextVariable,Granularity,ObservedCoverage,AnalyticalStatus
+Tyre Compound (`compound`),Lap-level,99.69% of Race laps,Available (only 84 raw / 59 clean laps missing compound)
+Tyre Age (`life`),Lap-level,98.61% of Race laps,Available across all 23 Race sessions
+Stint Number (`stint`),Lap-level,100.00% of Race laps,Available across all 23 Race sessions
+Fresh Tyre Flag (`fresh`),Lap-level,100.00% of Race laps,Available across all 23 Race sessions
+Track Status (`status` / `session_info`),Lap & Session,23/23 Race sessions,"Identifies Green, Yellow, SC, VSC, Red Flag"
+"Pit-In / Pit-Out Timestamps (`pin`, `pout`)",Lap-level,982 pit-in / 951 pit-out laps,Available when car enters/exits pit lane
+"Weather (`wAT`, `wTT`, `wH`, `wP`, `wWS`)",Lap & 1-min stream,23/23 Race sessions,Available for all 23 events
+Circuit Corners & Pit Loss (`corners.json`),Session-level,23/23 Race sessions,Corner counts and layout present; PitLoss estimates sparse on newer circuits
+Overtake Counts (`overtakes.json`),Race-level,23/23 Race sessions,Live-timing loop overtake counts
+Official Grid & Race Status (Jolpica-F1),Event-Driver,506/506 Race entries,"Captures grid penalties, pit-lane starts, DNS/DNF"
+Fuel Load Mass (kg),Not directly measured,0/23 events,"NOT directly available; approximated only in sensitivity notes, never claimed as exact telemetry"
+Car Setup / Upgrade Spec,Not available,0/23 events,Unavailable in public timing feeds; acknowledged as limitation

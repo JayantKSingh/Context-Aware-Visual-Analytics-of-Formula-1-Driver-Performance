@@ -1,0 +1,12 @@
+ExclusionCategory,LapCount,ValidTimeCount,SharePct
+Included: Clean Green-Flag Lap,21401,21401,79.53
+Safety Car Period,1333,1333,4.95
+Pit-In / Pit-Out Lap,1117,1117,4.15
+Virtual Safety Car (VSC),1038,1038,3.86
+Yellow Flag Sector,897,897,3.33
+Lap 1 Standing Start,409,409,1.52
+Steward Deleted (Track Limits),391,391,1.45
+Invalid/Null Timing,179,0,0.67
+Red Flag Affected,76,76,0.28
+Statistical Pace Outlier (0.93x-1.07x),44,44,0.16
+Timing Sync Anomaly (iacc=False),24,24,0.09

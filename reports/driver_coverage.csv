@@ -1,0 +1,26 @@
+Driver,DriverFullName,Teams2026,EventsEntered,RaceStarts,ClassifiedFinishes,QualifyingSessions,TotalRaceRawLaps,TotalCleanGreenLaps,TotalQualRawLaps,TotalQualPushLaps,OfficialWDC_Pos,OfficialWDC_Points,MeetsPrimaryEligibility_Min10Starts
+ANT,Andrea Kimi Antonelli,Mercedes,23,23,22,23,1383,1110,427,121,1,442.0,True
+VER,Max Verstappen,Red Bull Racing,23,23,19,22,1223,999,360,112,2,341.0,True
+RUS,George Russell,Mercedes,23,23,20,23,1302,1052,453,136,3,294.0,True
+NOR,Lando Norris,McLaren,23,22,19,23,1254,1008,446,133,4,284.0,True
+HAM,Lewis Hamilton,Ferrari,23,23,22,23,1334,1069,435,128,5,283.0,True
+LEC,Charles Leclerc,Ferrari,23,23,20,23,1319,1076,456,138,6,262.0,True
+PIA,Oscar Piastri,McLaren,23,21,20,23,1257,1004,453,132,7,200.0,True
+LAW,Liam Lawson,"Racing Bulls, Red Bull Racing",23,23,22,23,1329,1069,416,126,9,91.0,True
+GAS,Pierre Gasly,Alpine,23,23,21,23,1311,1054,386,110,10,54.0,True
+LIN,Arvid Lindblad,Racing Bulls,23,22,18,23,1163,935,416,123,11,38.0,True
+COL,Franco Colapinto,Alpine,23,23,20,23,1307,1046,345,94,12,35.0,True
+BEA,Oliver Bearman,Haas F1 Team,23,23,17,22,1163,928,305,90,13,24.0,True
+BOR,Gabriel Bortoleto,Audi,23,22,20,23,1244,979,304,90,14,15.0,True
+HUL,Nico Hülkenberg,Audi,23,22,19,23,1218,972,352,104,15,14.0,True
+SAI,Carlos Sainz,Williams,23,23,20,22,1304,1009,318,87,16,11.0,True
+ALO,Fernando Alonso,Aston Martin,23,23,14,23,1090,864,229,68,18,7.0,True
+ALB,Alexander Albon,Williams,23,21,15,23,1152,909,287,79,19,5.0,True
+BOT,Valtteri Bottas,Cadillac,23,22,11,23,891,694,214,56,23,0.0,True
+PER,Sergio Pérez,Cadillac,23,23,17,23,1161,902,202,59,24,0.0,True
+STR,Lance Stroll,Aston Martin,23,23,9,21,870,630,197,48,22,0.0,True
+HAD,Isack Hadjar,Red Bull Racing,20,20,18,20,1105,876,342,105,8,130.0,True
+OCO,Esteban Ocon,Haas F1 Team,18,18,17,18,1046,831,233,76,17,7.0,True
+CAM,Rafael Camara,Haas F1 Team,4,4,4,4,232,188,50,11,25,0.0,False
+TSU,Yuki Tsunoda,Racing Bulls,3,3,3,3,180,145,36,12,20,1.0,False
+HIR,Ryo Hirakawa,Haas F1 Team,1,1,1,1,71,52,10,3,21,1.0,False
