@@ -26,7 +26,7 @@ Formula 1, Visual Analytics, Context-Aware Evaluation, Race Pace, Driver Consist
 
 Formula 1 is a multivariate sport in which 22 cars compete across 23 circuits that vary in lap length, corner layout, surface grip, and weather. Public standings usually evaluate drivers using World Drivers' Championship (WDC) points, finishing positions, qualifying results, or fastest lap times. Yet those summary metrics compress an entire race weekend into a single value and treat all laps as directly comparable.
 
-In practice, every lap time reflects surrounding race context. A slow lap can result from a pit-lane entry, a Safety Car queue, worn tyres, or wet asphalt rather than driver mistakes. Meanwhile, a midfield driver finishing P14 every Sunday may outperform their teammate consistently while earning zero championship points. Across the 2026 season featuring 23 Grands Prix, two Spanish events (`Barcelona Grand Prix` and `Spanish Grand Prix` at Madring), a wet-to-dry Sepang-hosted `Bahrain Grand Prix in Malaysia`, and mid-season driver substitutions comparing raw outcomes without context can mislead analysts.
+In practice, every lap time reflects surrounding race context. A slow lap can result from a pit-lane entry, a Safety Car queue, worn tyres, or wet asphalt rather than driver mistakes. Meanwhile, a midfield driver finishing P14 every Sunday may outperform their teammate consistently while earning zero championship points. Across the 2026 season (featuring 23 Grands Prix, two Spanish events (`Barcelona Grand Prix` and `Spanish Grand Prix` at Madring), a wet-to-dry Sepang-hosted `Bahrain Grand Prix in Malaysia`, and mid-season driver substitutions), comparing raw outcomes without context can mislead analysts.
 
 This study develops an explainable, reproducible visual analytics pipeline to evaluate 2026 Formula 1 driver performance across four dimensions: context-aware race pace, intra-stint consistency, qualifying-to-race translation, and a multi-dimensional composite ranking (`CADPI`). The research addresses four specific problems in conventional motorsport evaluation:
 1. Points and finishing positions conflate driver skill with chassis speed, as constructor differences explain roughly 86%–88% of result variance [1, 2].
@@ -85,7 +85,7 @@ No lap observations are silently discarded (`notebooks/01_data_loading_and_clean
 | Red Flag Affected (`status` contains `'5'`) | 76 | 0.28% | Excluded (session neutralized) |
 | Statistical Pace Outliers (`0.93x`–`1.07x`) | 44 | 0.16% | Isolated excursions within `(Round, Driver, Compound)` |
 | Timing Sync Anomaly (`iacc == False`) | 24 | 0.09% | Unsynced sector anomalies (e.g., Monza Lap 5) |
-| **Total Raw Race Laps** | **26,909** | **100.00%** |  |
+| **Total Raw Race Laps** | **26,909** | **100.00%** | All raw laps |
 
 Screening outliers inside `(Round, Driver, Compound)` avoids falsely dropping wet `INTERMEDIATE` laps against slick tyres across the four wet/mixed events. Comparing the `0.93x`–`1.07x` threshold against a **Robust Modified Z-Score** (`|time - median| > 4.5 * max(1.4826 * MAD, 0.01 * median)` outside `+/-3%`, flagging 76 laps) changed driver median deltas by at most `0.00554%` with Spearman $\rho = 1.000000$.
 
@@ -94,7 +94,7 @@ Screening outliers inside `(Round, Driver, Compound)` avoids falsely dropping we
 ## 4. Methodology
 
 ### 4.1 System Pipeline and Dashboard Architecture
-The modular Python workflow runs across seven sequential Jupyter notebooks (`01_data_loading_and_cleaning.ipynb` through `07_figures.ipynb`), separating immutable raw data (`dataset/2026/`), cleaned CSV and partitioned Parquet caches (`data/processed/`), shared dashboard telemetry helpers (`src/helpers.py`), eight core static 300-DPI figures plus two interactive HTML plots (`figures/`), and a seven-page Streamlit dashboard (`dashboard/app.py`).
+The modular Python workflow runs across seven sequential Jupyter notebooks (`01_data_loading_and_cleaning.ipynb` through `07_figures.ipynb`), separating immutable raw data (`dataset/2026/`), cleaned CSV and partitioned Parquet caches (`data/processed/`), shared dashboard telemetry helpers (`src/helpers.py`), eight core static 300-DPI figures plus two interactive HTML plots (`figures/`), and a seven-page Streamlit dashboard (`dashboard/app.py`). All code, notebooks, processed tables, and the dashboard are available at https://github.com/JayantKSingh/Context-Aware-Visual-Analytics-of-Formula-1-Driver-Performance.
 
 **Figure 1** (`fig26_methodology_architecture_diagram.png`) answers how raw timing, classification, and high-frequency sensor files are integrated without contaminating primary metrics. A multi-stage directed flowchart was chosen so data provenance, exclusion checks, and the parallel telemetry branch can be traced sequentially across Notebooks `01–07`. It shows six stages running from multi-source ingestion and 11-category filtering down to CADPI sensitivity verification, statistical tests, and the seven-page dashboard.
 
@@ -281,7 +281,7 @@ This study establishes a reproducible, context-aware visual analytics framework 
 
 ## Appendix A: Supplementary Material and Interactive Visualizations
 
-All project analyses execute sequentially inside **seven standalone Jupyter notebooks (`notebooks/01` through `notebooks/07`)**, with the **eight core 300-DPI PNG figures** (`fig26`, `fig02`, `fig03`, `fig13`, `fig20`, `fig04`, `fig05`, `fig25`) generated in `07_figures.ipynb` alongside two standalone interactive Plotly HTML visualizations and the **seven-page interactive Streamlit dashboard** (`dashboard/app.py`):
+All project analyses execute sequentially inside **seven standalone Jupyter notebooks (`notebooks/01` through `notebooks/07`)**. The complete reproducible codebase is hosted at https://github.com/JayantKSingh/Context-Aware-Visual-Analytics-of-Formula-1-Driver-Performance. Notebook `07_figures.ipynb` produces the **eight core 300-DPI PNG figures** (`fig26`, `fig02`, `fig03`, `fig13`, `fig20`, `fig04`, `fig05`, `fig25`) alongside two standalone interactive Plotly HTML visualizations and the **seven-page interactive Streamlit dashboard** (`dashboard/app.py`):
 - `figures/interactive_pace_consistency_cadpi.html`: Interactive bubble plot mapping driver clean race pace delta (`%`), detrended stint MAD (`s`), and CADPI Execution score with driver-level hover diagnostics.
 - `figures/interactive_top6_season_trajectory.html`: Interactive round-by-round trajectory comparing the Top 6 CADPI drivers across all 23 Grands Prix.
 
