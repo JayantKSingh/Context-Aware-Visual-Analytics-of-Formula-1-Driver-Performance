@@ -1,8 +1,8 @@
 # A Context-Aware Visual Analytics of Formula 1 Driver Performance: Race Pace, Consistency and Qualifying-to-Race Differences Across the 2026 Season
 
-**Research Domain:** Formula 1 Motorsport Analytics  
-**Season Coverage:** 2026 FIA Formula 1 World Championship (23/23 Grands Prix, March–December 2026)
-**Done By:** Jayant kumar singh (263000106) | Sonu kumar singh (263000119)
+| **Jayant Kumar Singh** | **Sonu Kumar Singh** | **Dr. Mallikharjuna Rao K** |
+|:---:|:---:|:---:|
+| *M.Tech Scholar*<br>Dept. of CSE<br>IIIT Naya Raipur<br>Chhattisgarh, India | *M.Tech Scholar*<br>Dept. of CSE<br>IIIT Naya Raipur<br>Chhattisgarh, India | *Assistant Professor*<br>Dept. of Data Science & AI<br>IIIT Naya Raipur<br>Chhattisgarh, India<br>`mallikharjuna@iiitnr.edu.in` |
 
 ---
 
